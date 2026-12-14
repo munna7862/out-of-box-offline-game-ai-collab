@@ -24,7 +24,7 @@ Open `index.html` in any modern browser. It runs from your own disk with no netw
 - `tools/solve.js`: an offline solver that proves every street can be won
 - The engine and data format are documented in [`docs/ENGINE.md`](docs/ENGINE.md).
 
-To check the engine and streets (Node 20 or newer, nothing to install):
+To check the engine and streets (Node 22 or 24, the versions CI runs; nothing to install):
 
 ```sh
 node --test
