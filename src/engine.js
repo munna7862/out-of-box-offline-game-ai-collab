@@ -35,16 +35,18 @@
 
   function err(code, message) { return { code: code, message: message }; }
 
+  function benches(n) { return n + (n === 1 ? ' bench' : ' benches'); }
+
   // A lane is valid when it is a real array of exactly `n` seats, each seat
   // either an explicit null (empty bench) or a villager id string.
   // Holes, undefined and other values are rejected so run() never sees them.
   function checkLane(lane, n, label, errors) {
     if (!Array.isArray(lane)) {
-      errors.push(err('bad-shape', label + ' must be a list of ' + n + ' benches.'));
+      errors.push(err('bad-shape', label + ' must be a list of ' + benches(n) + '.'));
       return false;
     }
     if (lane.length !== n) {
-      errors.push(err('bench-count', label + ' has ' + n + ' benches.'));
+      errors.push(err('bench-count', label + ' has ' + benches(n) + '.'));
       return false;
     }
     for (var i = 0; i < n; i++) {
