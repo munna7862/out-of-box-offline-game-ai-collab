@@ -103,7 +103,11 @@ async function main() {
       await keyboard(exactButton(page, 'Send whisper'));
       await expectHeadlines(page, l);
     }
+    // Re-selecting the current street intentionally preserves its solved seating.
     await selectStreet(page, 4);
+    await expectHeadlines(page, levels[4]);
+    await keyboard(exactButton(page, 'Clear benches'));
+    assert.equal(await page.locator('#edition').isVisible(), false);
     await seat(page, 'bram', 'Shared lane', 0);
     await seat(page, 'ilse', levels[4].branches[0].crier, 0);
     await seat(page, 'nell', levels[4].branches[0].crier, 1);
