@@ -35,31 +35,53 @@
 
   function err(code, message) { return { code: code, message: message }; }
 
+  function benches(n) { return n + (n === 1 ? ' bench' : ' benches'); }
+
+  // A lane is valid when it is a real array of exactly `n` seats, each seat
+  // either an explicit null (empty bench) or a villager id string.
+  // Holes, undefined and other values are rejected so run() never sees them.
+  function checkLane(lane, n, label, errors) {
+    if (!Array.isArray(lane)) {
+      errors.push(err('bad-shape', label + ' must be a list of ' + benches(n) + '.'));
+      return false;
+    }
+    if (lane.length !== n) {
+      errors.push(err('bench-count', label + ' has ' + benches(n) + '.'));
+      return false;
+    }
+    for (var i = 0; i < n; i++) {
+      var seat = lane[i];
+      if (!(i in lane) || (seat !== null && typeof seat !== 'string')) {
+        errors.push(err('bad-seat', label + ', bench ' + (i + 1) + ' must be empty (null) or a villager.'));
+        return false;
+      }
+    }
+    return true;
+  }
+
   function validatePlan(level, plan) {
     var errors = [];
-    if (!plan || !Array.isArray(plan.shared) || !Array.isArray(plan.branches)) {
+    if (!plan || typeof plan !== 'object' || !Array.isArray(plan.shared) || !Array.isArray(plan.branches)) {
       return { ok: false, errors: [err('bad-shape', 'A plan needs a shared list and a list of branches.')] };
     }
-    if (plan.shared.length !== (level.shared || 0)) {
-      errors.push(err('bench-count', 'The shared lane has ' + (level.shared || 0) + ' benches.'));
-    }
+    var lanes = [];
+    if (checkLane(plan.shared, level.shared || 0, 'The shared lane', errors)) lanes.push(plan.shared);
     if (plan.branches.length !== level.branches.length) {
       errors.push(err('branch-count', 'This street has ' + level.branches.length + ' lane(s).'));
+    } else {
+      level.branches.forEach(function (b, i) {
+        if (checkLane(plan.branches[i], b.benches, 'Lane ' + (i + 1), errors)) lanes.push(plan.branches[i]);
+      });
     }
-    level.branches.forEach(function (b, i) {
-      var p = plan.branches[i];
-      if (p && (!Array.isArray(p) || p.length !== b.benches)) {
-        errors.push(err('bench-count', 'Lane ' + (i + 1) + ' has ' + b.benches + ' benches.'));
-      }
-    });
     var seen = Object.create(null);
-    var all = plan.shared.concat.apply(plan.shared, plan.branches.map(function (p) { return Array.isArray(p) ? p : []; }));
-    all.forEach(function (id) {
-      if (id === null || id === undefined) return;
-      if (!Quirks.byId[id]) { errors.push(err('unknown-card', 'Nobody called "' + id + '" lives here.')); return; }
-      if (level.cards.indexOf(id) === -1) { errors.push(err('card-not-in-level', Quirks.byId[id].villager + ' is not on this street.')); return; }
-      if (seen[id]) { errors.push(err('card-used-twice', Quirks.byId[id].villager + ' can only sit on one bench.')); }
-      seen[id] = true;
+    lanes.forEach(function (lane) {
+      lane.forEach(function (id) {
+        if (id === null) return;
+        if (!Quirks.byId[id]) { errors.push(err('unknown-card', 'Nobody called "' + id + '" lives here.')); return; }
+        if (level.cards.indexOf(id) === -1) { errors.push(err('card-not-in-level', Quirks.byId[id].villager + ' is not on this street.')); return; }
+        if (seen[id]) { errors.push(err('card-used-twice', Quirks.byId[id].villager + ' can only sit on one bench.')); }
+        seen[id] = true;
+      });
     });
     return { ok: errors.length === 0, errors: errors };
   }
@@ -67,7 +89,7 @@
   function walk(start, lane, ids, steps) {
     var cur = start;
     ids.forEach(function (id, bench) {
-      if (id === null || id === undefined) {
+      if (id === null) {
         steps.push({ lane: lane, bench: bench, quirkId: null, villager: null, before: cur, after: cur, changed: [], note: 'An empty bench' });
         return;
       }
