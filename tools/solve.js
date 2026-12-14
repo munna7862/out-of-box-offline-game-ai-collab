@@ -82,6 +82,10 @@ module.exports = { solve, key };
 if (require.main === module) {
   const levels = require(path.join(__dirname, '..', 'levels', 'levels'));
   const only = process.argv[2];
+  if (only && !levels.some((l) => l.id === only)) {
+    console.error(`No street with id "${only}". Known ids: ${levels.map((l) => l.id).join(', ')}`);
+    process.exit(2);
+  }
   let bad = 0;
   for (const level of levels) {
     if (only && level.id !== only) continue;
