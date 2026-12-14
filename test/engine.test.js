@@ -105,3 +105,23 @@ test('emptyPlan matches the level shape', () => {
   assert.deepEqual(E.emptyPlan(fork), { shared: [null], branches: [[null], [null]] });
   assert.deepEqual(E.emptyPlan(tutorial), { shared: [], branches: [[null, null]] });
 });
+
+test('validatePlan rejects non-array, sparse and undefined lanes so run() never throws', () => {
+  const codes = (plan, lvl = tutorial) => E.validatePlan(lvl, plan).errors.map((e) => e.code);
+  for (const bad of [null, false, 0, '', undefined, {}, 'ilse']) {
+    assert.deepEqual(codes({ shared: [], branches: [bad] }), ['bad-shape'], `branch ${String(bad)}`);
+    const r = E.run(tutorial, { shared: [], branches: [bad] });
+    assert.equal(r.ok, false);
+    assert.equal(r.won, false);
+  }
+  // eslint-disable-next-line no-sparse-arrays
+  assert.deepEqual(codes({ shared: [], branches: [[, 'ilse']] }), ['bad-seat']);
+  assert.deepEqual(codes({ shared: [], branches: [[undefined, 'ilse']] }), ['bad-seat']);
+  assert.deepEqual(codes({ shared: [], branches: [[0, 'ilse']] }), ['bad-seat']);
+  assert.deepEqual(codes({ shared: [], branches: [] }), ['branch-count']);
+  assert.deepEqual(codes({ shared: [undefined], branches: [['bram'], ['hal']] }, fork), ['bad-seat']);
+  assert.deepEqual(codes({ shared: null, branches: [['bram'], ['hal']] }, fork), ['bad-shape']);
+  assert.deepEqual(codes({ shared: ['ilse'], branches: [null, ['hal']] }, fork), ['bad-shape']);
+  assert.doesNotThrow(() => E.run(fork, { shared: ['ilse'], branches: [null, ['hal']] }));
+  assert.doesNotThrow(() => E.run(fork, null));
+});

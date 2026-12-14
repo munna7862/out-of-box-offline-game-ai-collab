@@ -77,7 +77,7 @@ A sentence is an array of UPPERCASE word tokens.
 
 ## Plans
 
-A plan says who sits on each bench. `null` is an empty bench, which passes the rumor on unchanged.
+A plan says who sits on each bench. `null` is an empty bench, which passes the rumor on unchanged. Every lane must be a real array with exactly one entry per bench; holes, `undefined` and anything other than `null` or a villager id are rejected as `bad-seat`.
 
 ```js
 { shared: ['ilse'], branches: [['bram'], ['hal']] }
@@ -87,7 +87,7 @@ A plan says who sits on each bench. `null` is an empty bench, which passes the r
 
 ## API
 
-- `validatePlan(level, plan)` returns `{ ok, errors: [{ code, message }] }`. Codes: `bad-shape`, `bench-count`, `branch-count`, `unknown-card`, `card-not-in-level`, `card-used-twice`. Messages are player-facing.
+- `validatePlan(level, plan)` returns `{ ok, errors: [{ code, message }] }`. Codes: `bad-shape`, `bad-seat`, `bench-count`, `branch-count`, `unknown-card`, `card-not-in-level`, `card-used-twice`. Messages are player-facing.
 - `run(level, plan)` returns:
 
 ```js
