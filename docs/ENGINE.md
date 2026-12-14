@@ -101,3 +101,9 @@ A plan says who sits on each bench. `null` is an empty bench, which passes the r
 ```
 
 Steps come in play order: the shared lane first, then branch 0, then branch 1. Each branch starts from the sentence that left the shared lane. When the plan is invalid, `ok` is false and `steps` is empty.
+
+## The five streets and the solver
+
+`levels/levels.js` holds five streets: a two-villager tutorial, three straight lanes, and the two-headline finale. `node tools/solve.js` tries every seating of every street (each villager at most once, empty benches allowed) and prints how many distinct winning seatings each has. `node tools/solve.js <id>` lists them, and an unknown id exits with code 2 and lists the known ids. Seatings that differ only in where the empty benches sit count as one.
+
+`test/levels.test.js` checks that every street is well formed, solvable, not won by an empty plan, and that each street's lesson holds (for example, in the finale Bram before the fork breaks the south headline).
