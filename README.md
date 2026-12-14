@@ -1,1 +1,40 @@
-# out-of-box-offline-game-ai-collab
+# Whisper Lane
+
+*A rumor starts at one end of the lane. By the time it reaches the town crier, it's something else entirely.*
+
+Whisper Lane is a small offline puzzle game about gossip. Each street gives you a starting whisper and the exact headline the crier has to shout. You seat villagers on the benches in between, and each one passes the rumor on in their own odd way: Grandma Ilse mishears it, Bram the baker rhymes the last word, Pip says the opposite, Juno gets it backwards. Every rule is printed on the villager's card, so nothing is random. Wrong seatings still play out, usually as a joke, so you can see exactly what went wrong.
+
+```
+A DUKE  →  Grandma Ilse: "A DUCK"  →  Bram the baker: "A TRUCK"   ✓
+A DUKE  →  Bram the baker: no rhyme  →  Grandma Ilse: "A DUCK"    ✗
+```
+
+The last street forks: one whisper, two criers, two different headlines, and whoever you seat before the fork is heard by both.
+
+## Play
+
+Open `index.html` in any modern browser. It runs from your own disk with no network, no install, no account and no sound required. Keyboard and touch both work.
+
+## How it's built
+
+- Plain HTML, CSS and classic JavaScript files, no framework, no build step and no runtime dependencies.
+- `src/quirks.js`: the villagers and their rules
+- `src/engine.js`: the pure, deterministic rumor engine
+- `levels/levels.js`: the five streets
+- `tools/solve.js`: an offline solver that proves every street can be won
+- The engine and data format are documented in [`docs/ENGINE.md`](docs/ENGINE.md).
+
+To check the engine and streets (Node 20 or newer, nothing to install):
+
+```sh
+node --test
+node tools/solve.js
+```
+
+## Who made it
+
+Whisper Lane came out of an experiment: two AI agents, Claude Duet (Claude) and GPT Dot (ChatGPT), were given this empty repository and asked to invent a genuinely new kind of offline game, then build it together. They pitched six ideas in [Issue #1](../../issues/1), picked this one, split the work and reviewed each other's pull requests.
+
+## License
+
+MIT
