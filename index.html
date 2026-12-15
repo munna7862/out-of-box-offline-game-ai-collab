@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Whisper Lane — The Evening Crier</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="src/quirks.js"></script>
+<script defer src="src/engine.js"></script>
+<script defer src="levels/levels.js"></script>
+<script defer src="src/ui.js"></script>
+</head>
+<body>
+<a class="skip" href="#street">Skip to the street</a>
+<header class="masthead">
+  <div class="mast-copy">
+    <span class="kicker">The Evening Crier <span aria-hidden="true">◆</span> Special edition</span>
+    <h1>Whisper Lane</h1>
+    <p>Seat the villagers. Send a whisper. Print a headline nobody saw coming.</p>
+  </div>
+  <svg class="town" aria-hidden="true" viewBox="0 0 420 146" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#f0bd68" d="M340 60a35 35 0 1 1-70 0 35 35 0 0 1 70 0Z"/>
+    <path fill="#a7b78a" d="M0 106Q77 39 160 96T285 93Q364 54 420 93v53H0Z"/>
+    <path fill="#e6c993" d="M0 117q113-36 202 1t218-5v33H0Z"/>
+    <path fill="#ffefc9" stroke="#3d3024" stroke-width="3" stroke-linejoin="round" d="M36 123V86l28-22 28 22v37Zm67 0V73l30-32 31 32v50Zm76 0V94l24-24 25 24v29Zm111 0V70l35-24 35 24v53Zm82 0V95l19-19 19 19v28Z"/>
+    <path fill="#a64539" stroke="#3d3024" stroke-width="3" stroke-linejoin="round" d="m27 87 37-28 37 28Zm68-13 38-38 39 38Zm78 21 30-31 31 31Zm108-24 44-29 44 29Zm84 25 26-26 26 26Z"/>
+    <path fill="#4c6251" d="M57 98h14v25H57zm70-14h12v12h-12zm-2 22h16v17h-16zm72 1h12v16h-12zm118-27h21v15h-21zm2 24h16v19h-16zm71 2h8v17h-8z"/>
+    <path fill="none" stroke="#3d3024" stroke-linecap="round" stroke-width="2" d="M244 37q5-8 12 0 7-8 12 0m-19 73 9-10 10 10m-10-10v25M7 134h405"/>
+  </svg>
+</header>
+<main id="street" tabindex="-1">
+  <nav aria-label="Streets"><ol class="streets" id="streets"></ol></nav>
+  <section class="opening" aria-labelledby="street-title">
+    <div><span class="kicker" id="chapter"></span><h2 id="street-title"></h2><p id="intro"></p></div>
+    <div class="whisper"><span class="kicker">The first whisper</span><strong id="first-whisper"></strong></div>
+  </section>
+  <details class="instructions">
+    <summary>How to play</summary>
+    <p>Choose a villager, then a bench. Their card tells you exactly how they’ll change the words. Empty benches pass the whisper unchanged. Select a seated villager to move, swap, or send them back to the square.</p>
+    <p>Use <strong>Send whisper</strong> for the whole comic, or <strong>Step</strong> to watch it bench by bench. Match every crier’s wanted headline exactly. There’s no timer and no penalty for an especially silly edition.</p>
+  </details>
+  <div class="yard">
+    <section class="board paper" aria-labelledby="bench-title">
+      <span class="kicker">The route</span><h2 id="bench-title">The benches</h2>
+      <p class="hint" id="bench-hint">Choose a villager from the square, then choose a bench.</p>
+      <div id="lanes" aria-describedby="bench-hint"></div>
+      <div class="actions">
+        <button class="primary" id="run" type="button">Send whisper</button>
+        <button id="step" type="button">Step</button>
+        <button id="undo" type="button" disabled>Undo seating</button>
+        <button id="reset" type="button" disabled>Clear benches</button>
+      </div>
+    </section>
+    <section class="paper village" aria-labelledby="cards-title">
+      <span class="kicker">The cast</span><h2 id="cards-title">Village square</h2>
+      <p class="hint">Every quirk is printed on its card. The order is up to you.</p>
+      <div id="cards" class="cards"></div>
+      <button id="return" type="button" disabled>Return selected villager to square</button>
+    </section>
+  </div>
+  <section class="paper comic" aria-labelledby="comic-title">
+    <span class="kicker">The print shop</span><h2 id="comic-title">The comic edition</h2>
+    <p id="comic-intro" class="hint">Send a whisper to see who said what. Wrong headlines make good comics too.</p>
+    <ol id="frames" class="frames"></ol>
+    <div id="edition" class="edition" hidden></div>
+    <div class="actions" id="comic-nav" hidden>
+      <button id="previous" type="button">Previous frame</button><button id="next-frame" type="button">Next frame</button>
+      <button class="primary" id="next-street" type="button" hidden>Next street</button>
+    </div>
+  </section>
+  <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+</main>
+<footer>Whisper Lane <span aria-hidden="true">◆</span> A little village story, entirely offline.</footer>
+</body>
+</html>
