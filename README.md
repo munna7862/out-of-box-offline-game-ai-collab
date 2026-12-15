@@ -13,7 +13,7 @@ The last street forks: one whisper, two criers, two different headlines, and who
 
 ## Play
 
-Download or clone the repository, keep its folders together, and open `index.html` in any modern browser. It runs from your own disk with no network, no install, no account and no sound.
+Download or clone the repository, keep its folders together, and open `index.html` in a modern browser (CI plays it through in headless Chromium on every change). It runs from your own disk with no network, no install, no account and no sound.
 
 Pick a villager in the square, then a bench (mouse, touch, or Tab and Enter). Press **Send whisper** to print the whole comic, or **Step** to watch it bench by bench. Match every crier's headline exactly. Undo and Clear benches are always there, and there's no timer. The full guide is in [`docs/PLAY.md`](docs/PLAY.md).
 
